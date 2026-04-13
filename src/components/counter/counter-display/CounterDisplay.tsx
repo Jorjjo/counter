@@ -4,6 +4,7 @@ type CounterDisplayProps = {
     className?: string;
     currentCount: number;
     maxCount: number;
+    message: string | null;
 };
 
 function getBaseCountClassName() {
@@ -19,6 +20,7 @@ export function CounterDisplay({
     value,
     currentCount,
     maxCount,
+    message,
 }: CounterDisplayProps) {
     const countClassName = `
         ${getBaseCountClassName()}
@@ -26,7 +28,11 @@ export function CounterDisplay({
     `;
     return (
         <div className={styles.counterDisplay}>
-            <h1 className={countClassName}>{value}</h1>
+            {message ? (
+                <h1 className={countClassName}>{message}</h1>
+            ) : (
+                <h1 className={countClassName}>{value}</h1>
+            )}
         </div>
     );
 }

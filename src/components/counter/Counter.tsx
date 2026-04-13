@@ -8,6 +8,8 @@ type CounterProps = {
     resetCount: () => void;
     maxCount: number;
     minCount: number;
+    btnDiasabled: boolean;
+    message: string | null;
 };
 
 export function Counter({
@@ -16,9 +18,11 @@ export function Counter({
     resetCount,
     maxCount,
     minCount,
+    btnDiasabled,
+    message,
 }: CounterProps) {
-    const isIncrementBtnDisabled = currentCount >= maxCount;
-    const isResetBtnDisabled = currentCount === minCount;
+    const isIncrementBtnDisabled = currentCount >= maxCount || btnDiasabled;
+    const isResetBtnDisabled = currentCount === minCount || btnDiasabled;
 
     return (
         <div className={'box flex-col'}>
@@ -26,6 +30,7 @@ export function Counter({
                 value={currentCount}
                 maxCount={maxCount}
                 currentCount={currentCount}
+                message={message}
             />
             <div className={'btnsWrapper'}>
                 <Button

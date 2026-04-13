@@ -42,6 +42,8 @@ function setMaxValueToLocal(newValue: number) {
 
 function App() {
     const [count, setCount] = useState(baseStartValue);
+    const [btnDiasabled, setBtnDiasabled] = useState(false);
+    const [message, setMessage] = useState<string | null>(null);
 
     // запускается толькко 1 раз при монтировании компонента, выполняет ресет до стартового значения в правом баре
     useEffect(() => {
@@ -75,6 +77,14 @@ function App() {
         setCount(startValue);
     }
 
+    function disableButtons(value: boolean) {
+        setBtnDiasabled(value);
+    }
+
+    function handleSetMessage(message: string | null) {
+        setMessage(message);
+    }
+
     // handler для увеличения
     function incrementCount() {
         const maxValue = getMaxValueFromLocal();
@@ -91,8 +101,6 @@ function App() {
         setCount(count + 1);
     }
 
-    function disableButtons() {}
-
     return (
         <div className='app'>
             {/* left setter */}
@@ -103,6 +111,8 @@ function App() {
                 baseStartValue={getStartValue()}
                 onStartChange={setStartValueToLocal}
                 onMaxChange={setMaxValueToLocal}
+                disableButtons={disableButtons}
+                handleSetMessage={handleSetMessage}
             />
             {/* right +- */}
             <Counter
@@ -111,6 +121,8 @@ function App() {
                 resetCount={resetCountToStart}
                 maxCount={getMaxValue()}
                 minCount={getStartValue()}
+                btnDiasabled={btnDiasabled}
+                message={message}
             />
         </div>
     );
