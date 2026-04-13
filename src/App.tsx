@@ -11,7 +11,7 @@ import { CounterSetter } from './components/counter-setter/CounterSetter';
 const baseStartValue = 0;
 const baseMaxValue = 1;
 
-// local storage API
+// local storage
 function getStartValueFromLocal() {
     const startValue = localStorage.getItem('minValue');
     if (!startValue) return;
@@ -40,17 +40,22 @@ function setMaxValueToLocal(newValue: number) {
     localStorage.setItem('maxValue', JSON.stringify(newValue));
 }
 
+export type Message = {
+    type: 'error' | 'info';
+    text: string;
+};
+
 function App() {
     const [count, setCount] = useState(baseStartValue);
-    const [btnDiasabled, setBtnDiasabled] = useState(false);
-    const [message, setMessage] = useState<string | null>(null);
+    const [btnsDisabled, setBtnDiasabled] = useState(false);
+    const [message, setMessage] = useState<Message | null>(null);
 
     // запускается толькко 1 раз при монтировании компонента, выполняет ресет до стартового значения в правом баре
     useEffect(() => {
         resetCountToStart();
     }, []);
 
-    // тру гетеры, не local storage API
+    // тру гетеры, не local storage
     function getStartValue() {
         const valueFromLocal = getStartValueFromLocal();
 
@@ -68,6 +73,8 @@ function App() {
     // handler для обнуления
     function resetCountToStart() {
         const startValue = getStartValueFromLocal();
+        setMessage(null);
+        setBtnDiasabled(false);
 
         if (typeof startValue === 'undefined') {
             console.error('ERROR! No startValue in local storage');
@@ -77,12 +84,21 @@ function App() {
         setCount(startValue);
     }
 
-    function disableButtons(value: boolean) {
-        setBtnDiasabled(value);
+    function handleChange() {
+        const newInfoMessage: Message = {
+            type: 'info',
+            text: 'enter values and press set',
+        };
+        setBtnDiasabled(true);
+        setMessage(newInfoMessage);
     }
 
-    function handleSetMessage(message: string | null) {
-        setMessage(message);
+    function handleError() {
+        const newErrorMessage: Message = {
+            type: 'error',
+            text: 'Invalid value',
+        };
+        setMessage(newErrorMessage);
     }
 
     // handler для увеличения
@@ -111,17 +127,17 @@ function App() {
                 baseStartValue={getStartValue()}
                 onStartChange={setStartValueToLocal}
                 onMaxChange={setMaxValueToLocal}
-                disableButtons={disableButtons}
-                handleSetMessage={handleSetMessage}
+                onChange={handleChange}
+                onError={handleError}
             />
-            {/* right +- */}
+            {/* right */}
             <Counter
                 currentCount={count}
                 incrementCount={incrementCount}
                 resetCount={resetCountToStart}
                 maxCount={getMaxValue()}
                 minCount={getStartValue()}
-                btnDiasabled={btnDiasabled}
+                arebtnsDisabled={btnsDisabled}
                 message={message}
             />
         </div>

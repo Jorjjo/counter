@@ -1,10 +1,11 @@
+import type { Message } from '../../../App';
 import styles from '../Counter.module.css';
 type CounterDisplayProps = {
     value: number;
     className?: string;
     currentCount: number;
     maxCount: number;
-    message: string | null;
+    message: Message | null;
 };
 
 function getBaseCountClassName() {
@@ -13,6 +14,16 @@ function getBaseCountClassName() {
 
 function getMaxCountClassName(currentCount: number, maxCount: number) {
     if (currentCount === maxCount) return styles.maxCount;
+    return '';
+}
+
+function getErrorMessageClassName(messageType: string | undefined) {
+    if (messageType === 'error') {
+        return styles.errorMessage;
+    }
+    if (messageType === 'info') {
+        return styles.infoMessage;
+    }
     return '';
 }
 
@@ -25,14 +36,12 @@ export function CounterDisplay({
     const countClassName = `
         ${getBaseCountClassName()}
         ${getMaxCountClassName(currentCount, maxCount)}
+        ${getErrorMessageClassName(message?.type)}
     `;
+
     return (
         <div className={styles.counterDisplay}>
-            {message ? (
-                <h1 className={countClassName}>{message}</h1>
-            ) : (
-                <h1 className={countClassName}>{value}</h1>
-            )}
+            <h1 className={countClassName}>{message?.text || value}</h1>
         </div>
     );
 }

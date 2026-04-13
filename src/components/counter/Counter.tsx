@@ -1,3 +1,4 @@
+import type { Message } from '../../App';
 import { Button } from '../button/Button';
 import { CounterDisplay } from './counter-display/CounterDisplay';
 // import styles from './Counter.module.css';
@@ -8,8 +9,8 @@ type CounterProps = {
     resetCount: () => void;
     maxCount: number;
     minCount: number;
-    btnDiasabled: boolean;
-    message: string | null;
+    arebtnsDisabled: boolean;
+    message: Message | null;
 };
 
 export function Counter({
@@ -18,11 +19,11 @@ export function Counter({
     resetCount,
     maxCount,
     minCount,
-    btnDiasabled,
+    arebtnsDisabled,
     message,
 }: CounterProps) {
-    const isIncrementBtnDisabled = currentCount >= maxCount || btnDiasabled;
-    const isResetBtnDisabled = currentCount === minCount || btnDiasabled;
+    const isIncrementBtnDisabled = currentCount >= maxCount || arebtnsDisabled;
+    const isResetBtnDisabled = currentCount === minCount || arebtnsDisabled;
 
     return (
         <div className={'box flex-col'}>

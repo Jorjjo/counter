@@ -9,8 +9,8 @@ type SetterProps = {
     baseStartValue: number;
     onStartChange: (startValue: number) => void;
     onMaxChange: (maxValue: number) => void;
-    disableButtons: (value: boolean) => void;
-    handleSetMessage: (message: string | null) => void;
+    onChange: () => void;
+    onError: () => void;
 };
 export function CounterSetter({
     onSetMinMax,
@@ -18,8 +18,8 @@ export function CounterSetter({
     baseStartValue,
     onStartChange,
     onMaxChange,
-    disableButtons,
-    handleSetMessage,
+    onChange,
+    onError,
 }: SetterProps) {
     const [startValue, setStartValue] = useState(baseStartValue);
     const [maxValue, setMaxValue] = useState(baseMaxValue);
@@ -27,7 +27,7 @@ export function CounterSetter({
     const [maxValueError, setMaxValueError] = useState<string | null>(null);
     console.log('1', startValue);
 
-    const handleBtnDisabled = () => {
+    const getIsBtnDisabled = () => {
         let isBtnDisabled = false;
         if (startValueError || maxValueError) {
             return (isBtnDisabled = true);
@@ -42,12 +42,11 @@ export function CounterSetter({
 
     const handleStartChange = (value: number) => {
         setStartValue(value);
-        disableButtons(true);
-        handleSetMessage('press set value');
+        onChange();
 
         if (value >= maxValue || value < 0) {
             setStartValueError('error');
-            handleSetMessage('error');
+            onError();
             return;
         }
         resetError();
@@ -55,12 +54,10 @@ export function CounterSetter({
 
     const handleMaxChange = (value: number) => {
         setMaxValue(value);
-        disableButtons(true);
-        handleSetMessage('press set value');
-
+        onChange();
         if (value <= startValue || value <= 0) {
             setMaxValueError('error');
-            handleSetMessage('error');
+            onError();
 
             return;
         }
@@ -71,8 +68,6 @@ export function CounterSetter({
         onStartChange(startValue);
         onMaxChange(maxValue);
         onSetMinMax();
-        disableButtons(false);
-        handleSetMessage(null);
     };
 
     return (
@@ -99,7 +94,7 @@ export function CounterSetter({
                 <Button
                     onClick={onBtnClick}
                     title='set'
-                    isDisabled={handleBtnDisabled()}
+                    isDisabled={getIsBtnDisabled()}
                 />
             </div>
         </div>
